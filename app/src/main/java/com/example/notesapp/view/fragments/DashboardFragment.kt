@@ -138,6 +138,7 @@ class DashboardFragment : Fragment() {
         notesVM.allNotes.observe(this.viewLifecycleOwner){
             it?.let {
                 binding.RVNotes.adapter = NoteAdapter(it,requireContext())
+                binding.emptyNotes.visibility = if (it.isEmpty()) View.VISIBLE else View.GONE
             }
         }
     }
@@ -147,6 +148,7 @@ class DashboardFragment : Fragment() {
             adapter = todoAdapter
         }
         todoVM.allTodos.observe(this.viewLifecycleOwner) {
+            binding.emptyTasks.visibility = if (it.newList.isEmpty()) View.VISIBLE else View.GONE
             it.isAdding?.let { isAdding ->
                 if (isAdding) {
                     if (it.newList.isEmpty()) return@let

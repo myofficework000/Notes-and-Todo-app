@@ -43,4 +43,6 @@
     <string name="cancel">Cancel</string>
     <string name="bad_url">Your url is not correct</string>
     <string name="password">Enter passcode</string>
+    <string name="empty_notes">No notes yet. Tap + to add one.</string>
+    <string name="empty_tasks">No tasks yet. Tap + to add one.</string>
 </resources>
