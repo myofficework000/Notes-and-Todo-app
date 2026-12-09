@@ -59,6 +59,7 @@ class DashboardFragment : Fragment() {
                     .setPositiveButton(R.string.dialogYes) { _, _ -> todoVM.deleteTodo(it) }
                     .show()
             }
+            binding.deletetodo.contentDescription = getString(R.string.delete_task_named, it.title)
 
             binding.root.setOnClickListener { _ ->
                 TodoDetailFragment(it) { checked ->
@@ -119,6 +120,7 @@ class DashboardFragment : Fragment() {
             noteBtn.visibility = View.VISIBLE
             todoBtn.visibility = View.VISIBLE
             noteTodoBtn.setImageResource(R.drawable.baseline_floating_close_24)
+            noteTodoBtn.contentDescription = getString(R.string.close_add_menu)
             floatingBtnVisible = true
         }
     }
@@ -130,6 +132,7 @@ class DashboardFragment : Fragment() {
             noteBtn.visibility = View.GONE
             todoBtn.visibility = View.GONE
             noteTodoBtn.setImageResource(R.drawable.baseline_add_24)
+            noteTodoBtn.contentDescription = getString(R.string.open_add_menu)
             floatingBtnVisible = false
         }
     }

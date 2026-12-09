@@ -97,6 +97,7 @@
                 android:layout_marginBottom="@dimen/_15dp"
                 android:id="@+id/noteTodoBtn"
                 android:layout_gravity="right"
+                android:contentDescription="@string/open_add_menu"
                 android:src="@drawable/baseline_add_24" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

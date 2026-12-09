@@ -45,4 +45,7 @@
     <string name="password">Enter passcode</string>
     <string name="empty_notes">No notes yet. Tap + to add one.</string>
     <string name="empty_tasks">No tasks yet. Tap + to add one.</string>
+    <string name="open_add_menu">Add a note or task</string>
+    <string name="close_add_menu">Close add menu</string>
+    <string name="delete_task_named">Delete task: %1$s</string>
 </resources>
