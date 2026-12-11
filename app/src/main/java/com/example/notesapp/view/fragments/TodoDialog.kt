@@ -38,10 +38,15 @@ class TodoDialog : DialogFragment() {
         val isDoneDefault = false
         binding.apply {
             addBtn.setOnClickListener {
-                if ("${todoItemEdit.text}".isNotEmpty()) {
+                val title = todoItemEdit.text?.toString()?.trim().orEmpty()
+                if (title.isBlank()) {
+                    newTaskEditLayout.error = getString(R.string.todo_title_empty_error)
+                } else if (title.length > 30) {
+                    newTaskEditLayout.error = getString(R.string.todo_title_too_long_error)
+                } else {
                     with(
                         Todo(
-                            title = todoItemEdit.text.toString(),
+                            title = title,
                             description = descriptionEdit.text.toString(),
                             priority = prioritySpinner.editText?.text.toString(),
                             category = categorySpinner.editText?.text.toString(),
@@ -55,8 +60,6 @@ class TodoDialog : DialogFragment() {
                     }
                     todoItemEdit.setText("")
                     dialog?.dismiss()
-                } else {
-                    binding.newTaskEditLayout.error = getString(R.string.todo_title_empty_error)
                 }
             }
             cancelBtn.setOnClickListener {
