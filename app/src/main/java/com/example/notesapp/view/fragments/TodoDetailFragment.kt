@@ -22,9 +22,11 @@ class TodoDetailFragment(
     ): View = FragmentTodoDetailBinding.inflate(inflater, container, false).apply {
         binding = this
         todoDetailPriority.text = getString(R.string.detail_priority, data.priority)
-        todoDetailCategory.text = data.category
+        todoDetailCategory.text = data.category.takeUnless { it.isBlank() }
+            ?: getString(R.string.todo_uncategorized)
         todoDetailTitle.text = data.title
-        todoDetailDescription.text = data.description
+        todoDetailDescription.text = data.description.takeUnless { it.isBlank() }
+            ?: getString(R.string.todo_no_description)
         todoDetailIsDone.isChecked = data.isDone
         todoDetailIsDone.text = getString(
             if (data.isDone) R.string.mark_as_incomplete else R.string.mark_as_complete
