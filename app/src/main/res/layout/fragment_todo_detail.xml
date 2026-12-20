@@ -49,8 +49,9 @@
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/todoDetailDescription"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:minHeight="@dimen/_40dp"
+            android:scrollbars="vertical"
             android:text="@string/textview"
             android:textSize="@dimen/_16sp"
             app:layout_constraintBottom_toTopOf="@+id/todoDetailIsDone"

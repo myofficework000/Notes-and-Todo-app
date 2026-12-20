@@ -1,6 +1,7 @@
 package com.example.notesapp.view.fragments
 
 import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,6 +28,7 @@ class TodoDetailFragment(
         todoDetailTitle.text = data.title
         todoDetailDescription.text = data.description.takeUnless { it.isBlank() }
             ?: getString(R.string.todo_no_description)
+        todoDetailDescription.movementMethod = ScrollingMovementMethod()
         todoDetailIsDone.isChecked = data.isDone
         todoDetailIsDone.text = getString(
             if (data.isDone) R.string.mark_as_incomplete else R.string.mark_as_complete
