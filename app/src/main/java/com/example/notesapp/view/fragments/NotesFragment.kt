@@ -329,9 +329,16 @@ class NotesFragment : Fragment() {
         if (note.index == 0) {
             Toast.makeText(requireContext(), "Nothing to delete", Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(requireContext(), "Successfully deleted", Toast.LENGTH_SHORT).show()
-            notesViewModel.delete(note)
-            findNavController().navigate(R.id.action_notesFragment3_to_dashboardFragment3)
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.delete_note_title)
+                .setMessage(R.string.delete_note_confirmation)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete_note_action) { _, _ ->
+                    notesViewModel.delete(note)
+                    Toast.makeText(requireContext(), R.string.note_deleted, Toast.LENGTH_SHORT).show()
+                    findNavController().navigate(R.id.action_notesFragment3_to_dashboardFragment3)
+                }
+                .show()
         }
     }
 
